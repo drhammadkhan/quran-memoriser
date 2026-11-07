@@ -1005,6 +1005,90 @@ body.show-translit .verse.masked .verse-tl { display: none; }
   transition: width 0.25s ease;
 }
 
+.ch-audio-section {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 2px solid var(--line);
+}
+
+.ch-audio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ch-audio-title {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ch-audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ch-audio-Controls select {
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.ch-audio-list {
+  max-height: 290px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  padding: 4px 10px;
+}
+
+.ch-audio-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+.ch-audio-row:last-child {
+  border-bottom: none;
+}
+
+.ch-audio-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ch-audio-name {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.ch-audio-status {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.ch-audio-status.saved {
+  color: var(--green);
+  font-weight: 600;
+}
+
 /* ---------- phone layout: compact pills & cards, 3-per-row grid ---------- */
 
 @media (max-width: 560px) {

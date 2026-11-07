@@ -509,12 +509,123 @@
 
   async function removeReciterAudio(reciter, rowUpdate, refreshQuota) {
     cancelReciterDownload(reciter);
+    for (const k of Object.keys(chapterDownloadJobs)) {
+      if (k.startsWith(reciter + ":")) chapterDownloadJobs[k].cancelled = true;
+    }
     try { await caches.delete(cacheName(reciter)); } catch {}
     const st = audioState.read();
     delete st[reciter];
     audioState.write(st);
     if (rowUpdate) rowUpdate(null, true);
     if (refreshQuota) refreshQuota();
+  }
+
+  // ---------- per-chapter offline audio download & delete ----------
+  let chapterDownloadJobs = {}; // `${reciter}:${ch}` -> { cancelled, done, previously, failed, total, onUpdate }
+
+  function chapterVerseUrls(ch, reciter) {
+    const meta = surahs.find((s) => s.ch === ch);
+    if (!meta) return [];
+    const urls = [];
+    for (let v = 1; v <= meta.verses; v++) urls.push(audioUrl(ch, v, reciter));
+    return urls;
+  }
+
+  async function syncReciterAudioSummary(reciter) {
+    if (typeof caches === "undefined") return;
+    try {
+      const cache = await caches.open(cacheName(reciter));
+      const keys = await cache.keys();
+      const stAll = audioState.read();
+      const fullTotal = allVerseUrls(reciter, false).length || 6348;
+      if (keys.length === 0) {
+        delete stAll[reciter];
+      } else {
+        const cur = stAll[reciter];
+        stAll[reciter] = {
+          status: keys.length >= fullTotal ? "done" : "partial",
+          cached: keys.length,
+          total: fullTotal,
+          last21Done: cur?.last21Done || false,
+          bytes: cur?.bytes || 0,
+        };
+      }
+      audioState.write(stAll);
+    } catch {}
+  }
+
+  async function startChapterDownload(ch, reciter, onUpdate) {
+    if (typeof caches === "undefined") return;
+    const key = `${reciter}:${ch}`;
+    if (chapterDownloadJobs[key]) {
+      chapterDownloadJobs[key].onUpdate = onUpdate;
+      onUpdate?.(chapterDownloadJobs[key], false);
+      return;
+    }
+    const urls = chapterVerseUrls(ch, reciter);
+    if (!urls.length) return;
+    try { await navigator.storage?.persist?.(); } catch {}
+    const job = {
+      cancelled: false,
+      done: 0,
+      previously: 0,
+      failed: 0,
+      total: urls.length,
+      onUpdate,
+    };
+    chapterDownloadJobs[key] = job;
+    job.onUpdate?.(job, false);
+    try {
+      const cache = await caches.open(cacheName(reciter));
+      const existingReqs = await cache.keys();
+      const existingSet = new Set(existingReqs.map((r) => r.url));
+      const missing = [];
+      for (const u of urls) {
+        if (existingSet.has(u)) job.previously++;
+        else missing.push(u);
+      }
+      job.onUpdate?.(job, false);
+      let idx = 0;
+      const workers = Array.from({ length: 4 }, async () => {
+        while (!job.cancelled && idx < missing.length) {
+          const u = missing[idx++];
+          try {
+            const r = await fetch(u, { mode: "cors" });
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            const blob = await r.blob();
+            await cache.put(u, new Response(blob, { headers: { "content-type": "audio/mpeg" } }));
+            job.done++;
+          } catch { job.failed++; }
+          job.onUpdate?.(job, false);
+        }
+      });
+      await Promise.all(workers);
+    } finally {
+      delete chapterDownloadJobs[key];
+    }
+    await syncReciterAudioSummary(reciter);
+    job.onUpdate?.(null, true);
+  }
+
+  function cancelChapterDownload(ch, reciter) {
+    const job = chapterDownloadJobs[`${reciter}:${ch}`];
+    if (job) {
+      job.cancelled = true;
+      job.onUpdate?.(job, false);
+    }
+  }
+
+  async function removeChapterAudio(ch, reciter, onUpdate) {
+    cancelChapterDownload(ch, reciter);
+    if (typeof caches !== "undefined") {
+      try {
+        const cache = await caches.open(cacheName(reciter));
+        const urls = chapterVerseUrls(ch, reciter);
+        await Promise.all(urls.map((u) => cache.delete(u)));
+      } catch {}
+    }
+    await syncReciterAudioSummary(reciter);
+    if (onUpdate) onUpdate(null, true);
   }
 
   const fmtMB = (bytes) => Math.max(1, Math.round(bytes / (1024 * 1024))) + " MB";
@@ -560,6 +671,7 @@
     };
     updateQuota();
 
+    const reciterPaints = {};
     for (const [id, name] of Object.entries(RECITERS)) {
       const row = el("div", "reciter-row");
       const info = el("div", "reciter-info");
@@ -583,7 +695,7 @@
           : st?.status === "done"
             ? "done"
             : st?.status === "partial"
-              ? `partial-${st.last21Done ? "21" : "0"}`
+              ? `partial-${st.last21Done ? "21" : "0"}-${st.cached || 0}`
               : "none";
 
         if (isRunning) {
@@ -606,7 +718,10 @@
           } else {
             status.textContent = "Not downloaded";
           }
-          if (finished) updateQuota();
+          if (finished) {
+            updateQuota();
+            renderChapterList();
+          }
         }
 
         // Only rebuild action buttons when state changes so touch taps never get dropped
@@ -622,7 +737,7 @@
         } else if (modeKey === "done") {
           const rm = el("button", "btn btn-stop", "🗑 Delete");
           rm.title = "Delete downloaded audio for this reciter";
-          rm.addEventListener("click", () => removeReciterAudio(id, paint, updateQuota));
+          rm.addEventListener("click", () => removeReciterAudio(id, paint, () => { updateQuota(); renderChapterList(); }));
           actions.append(rm);
         } else if (modeKey.startsWith("partial")) {
           if (!st?.last21Done) {
@@ -634,7 +749,7 @@
           dlAll.addEventListener("click", () => startReciterDownload(id, paint, false));
           const rm = el("button", "btn btn-stop", "🗑 Delete");
           rm.title = "Delete downloaded audio for this reciter";
-          rm.addEventListener("click", () => removeReciterAudio(id, paint, updateQuota));
+          rm.addEventListener("click", () => removeReciterAudio(id, paint, () => { updateQuota(); renderChapterList(); }));
           actions.append(dlAll, rm);
         } else {
           const dl21 = el("button", "btn btn-play", "⤓ Last 21");
@@ -647,6 +762,7 @@
         }
       };
 
+      reciterPaints[id] = paint;
       if (downloadJobs[id]) downloadJobs[id].onUpdate = paint;
       paint(downloadJobs[id], false);
 
@@ -677,6 +793,171 @@
         }).catch(() => {});
       }
     }
+
+    // ---------- Individual Chapter Download & Delete Section ----------
+    const chSection = el("div", "ch-audio-section");
+    const chHead = el("div", "ch-audio-header");
+    chHead.append(el("h3", "ch-audio-title", "Individual chapters"));
+    chSection.append(chHead);
+
+    const chControls = el("div", "ch-audio-controls");
+    const recSel = el("select");
+    for (const [id, name] of Object.entries(RECITERS)) {
+      const o = el("option", null, esc(name));
+      o.value = id;
+      recSel.append(o);
+    }
+    recSel.value = prefs.get("reciter", "feroz");
+
+    let chScope = last21Only ? "last21" : "all"; // 'all' | 'last21' | 'saved'
+    const scopeBtns = {};
+    const mkChScopeBtn = (id, label) => {
+      const b = el("button", "filter-btn" + (chScope === id ? " active" : ""), label);
+      b.addEventListener("click", () => {
+        chScope = id;
+        Object.entries(scopeBtns).forEach(([k, btn]) => btn.classList.toggle("active", k === chScope));
+        renderChapterList();
+      });
+      scopeBtns[id] = b;
+      return b;
+    };
+    chControls.append(
+      recSel,
+      mkChScopeBtn("all", "All 114"),
+      mkChScopeBtn("last21", "Last 21"),
+      mkChScopeBtn("saved", "Saved only")
+    );
+    chSection.append(chControls);
+
+    const chListEl = el("div", "ch-audio-list");
+    chSection.append(chListEl);
+    card.append(chSection);
+
+    recSel.addEventListener("change", () => renderChapterList());
+
+    async function renderChapterList() {
+      if (!chListEl.isConnected) return;
+      const reciter = recSel.value;
+      chListEl.innerHTML = `<div class="reciter-status" style="padding:8px 4px">Checking chapters…</div>`;
+      let existingSet = new Set();
+      try {
+        const cache = await caches.open(cacheName(reciter));
+        const keys = await cache.keys();
+        existingSet = new Set(keys.map((r) => r.url));
+      } catch {}
+      if (!chListEl.isConnected || recSel.value !== reciter) return;
+
+      const countsByCh = {};
+      for (const s of surahs) {
+        let c = 0;
+        for (let v = 1; v <= s.verses; v++) {
+          if (existingSet.has(audioUrl(s.ch, v, reciter))) c++;
+        }
+        countsByCh[s.ch] = c;
+      }
+
+      const visibleChs = surahs.filter((s) => {
+        if (chScope === "last21") return s.ch >= 94;
+        if (chScope === "saved") return countsByCh[s.ch] > 0 || !!chapterDownloadJobs[`${reciter}:${s.ch}`];
+        return true;
+      });
+
+      chListEl.innerHTML = "";
+      if (!visibleChs.length) {
+        chListEl.innerHTML = `<div class="reciter-status" style="padding:10px 4px">No chapters saved offline for ${esc(RECITERS[reciter])} yet.</div>`;
+        return;
+      }
+
+      for (const s of visibleChs) {
+        const chRow = el("div", "ch-audio-row");
+        const chInfo = el("div", "ch-audio-info");
+        const chName = el("div", "ch-audio-name", `${s.ch}. ${esc(s.name)} (${s.verses}v)`);
+        const chStat = el("div", "ch-audio-status");
+        chInfo.append(chName, chStat);
+        const chActs = el("div", "reciter-actions");
+        chRow.append(chInfo, chActs);
+        chListEl.append(chRow);
+
+        let curCached = countsByCh[s.ch] || 0;
+        let rowMode = null;
+
+        const paintChRow = (job, finished) => {
+          if (!chRow.isConnected) return;
+          const running = !!(job && !finished);
+          if (finished) {
+            // Re-count this chapter in cache
+            caches.open(cacheName(reciter)).then((c) => c.keys()).then((keys) => {
+              const uSet = new Set(keys.map((r) => r.url));
+              let cnt = 0;
+              for (let v = 1; v <= s.verses; v++) if (uSet.has(audioUrl(s.ch, v, reciter))) cnt++;
+              curCached = cnt;
+              countsByCh[s.ch] = cnt;
+              rowMode = null;
+              paintChRow(null, false);
+              reciterPaints[reciter]?.(downloadJobs[reciter], false);
+              updateQuota();
+            }).catch(() => {});
+            return;
+          }
+
+          const mKey = running
+            ? (job.cancelled ? "cancelling" : "running")
+            : curCached >= s.verses
+              ? "done"
+              : curCached > 0
+                ? `partial-${curCached}`
+                : "none";
+
+          if (running) {
+            const dAll = job.previously + job.done;
+            chStat.className = "ch-audio-status";
+            chStat.textContent = job.cancelled
+              ? "Stopping…"
+              : `Downloading… ${dAll}/${s.verses}`;
+          } else if (curCached >= s.verses) {
+            chStat.className = "ch-audio-status saved";
+            chStat.textContent = `✓ Saved offline (${s.verses}/${s.verses} verses)`;
+          } else if (curCached > 0) {
+            chStat.className = "ch-audio-status";
+            chStat.textContent = `Partially saved (${curCached}/${s.verses} verses)`;
+          } else {
+            chStat.className = "ch-audio-status";
+            chStat.textContent = "Not downloaded";
+          }
+
+          if (rowMode === mKey) return;
+          rowMode = mKey;
+          chActs.innerHTML = "";
+
+          if (mKey === "running" || mKey === "cancelling") {
+            const cBtn = el("button", "btn btn-stop", mKey === "cancelling" ? "Stopping…" : "✕ Cancel");
+            cBtn.disabled = mKey === "cancelling";
+            cBtn.addEventListener("click", () => cancelChapterDownload(s.ch, reciter));
+            chActs.append(cBtn);
+          } else if (mKey === "done") {
+            const delBtn = el("button", "btn btn-stop", "🗑 Delete");
+            delBtn.addEventListener("click", () => removeChapterAudio(s.ch, reciter, paintChRow));
+            chActs.append(delBtn);
+          } else if (mKey.startsWith("partial")) {
+            const resBtn = el("button", "btn btn-play", "⤓ Resume");
+            resBtn.addEventListener("click", () => startChapterDownload(s.ch, reciter, paintChRow));
+            const delBtn = el("button", "btn btn-stop", "🗑 Delete");
+            delBtn.addEventListener("click", () => removeChapterAudio(s.ch, reciter, paintChRow));
+            chActs.append(resBtn, delBtn);
+          } else {
+            const dlBtn = el("button", "btn btn-play", "⤓ Download");
+            dlBtn.addEventListener("click", () => startChapterDownload(s.ch, reciter, paintChRow));
+            chActs.append(dlBtn);
+          }
+        };
+
+        const existingJob = chapterDownloadJobs[`${reciter}:${s.ch}`];
+        if (existingJob) existingJob.onUpdate = paintChRow;
+        paintChRow(existingJob, false);
+      }
+    }
+
+    renderChapterList();
   }
 
   const el = (tag, cls, html) => {
@@ -1394,7 +1675,7 @@
 
       <section>
         <h2>App version</h2>
-        <p>Build: <b>v1.19</b> (shell: <code>qm-shell-v18</code> → <code>qm-shell-v19</code> · data: <code>qm-data-v1</code>).
+        <p>Build: <b>v1.20</b> (shell: <code>qm-shell-v20</code> · data: <code>qm-data-v1</code>).
         Automatic offline updates are active via <code>data/manifest.json</code>.</p>
       </section>
       <section>
@@ -1477,7 +1758,11 @@
       reciterSel.append(o);
     }
     reciterSel.value = prefs.get("reciter", "feroz");
-    reciterSel.addEventListener("change", () => { prefs.set("reciter", reciterSel.value); stopPlayback(); });
+    reciterSel.addEventListener("change", () => {
+      prefs.set("reciter", reciterSel.value);
+      stopPlayback();
+      refreshChAudioControl();
+    });
     reciterLabel.append(reciterSel);
 
     const repeatLabel = el("label", null, "Repeat each verse ");
@@ -1508,6 +1793,84 @@
       if (player.continuous) stopPlayback();
       else startContinuous(ch);
     });
+
+    // Per-chapter offline audio download / delete buttons right on the chapter page
+    const chAudioHolder = el("span", "reciter-actions");
+    chAudioHolder.style.display = "inline-flex";
+    let chAudioCached = 0;
+    let chAudioMode = null;
+
+    const paintChAudio = (job, finished) => {
+      if (!chAudioHolder.isConnected) return;
+      const reciter = reciterSel.value;
+      if (finished) {
+        refreshChAudioControl();
+        return;
+      }
+      const running = !!(job && !finished);
+      const mKey = running
+        ? "running"
+        : chAudioCached >= meta.verses
+          ? "done"
+          : chAudioCached > 0
+            ? `partial-${chAudioCached}`
+            : "none";
+
+      if (running) {
+        const dAll = job.previously + job.done;
+        const cBtn = chAudioHolder.querySelector("button");
+        if (cBtn && chAudioMode === "running") {
+          cBtn.textContent = job.cancelled ? "Stopping…" : `✕ Cancel (${dAll}/${meta.verses})`;
+          return;
+        }
+      }
+
+      if (chAudioMode === mKey) return;
+      chAudioMode = mKey;
+      chAudioHolder.innerHTML = "";
+
+      if (mKey === "running") {
+        const dAll = job.previously + job.done;
+        const cBtn = el("button", "btn btn-stop", `✕ Cancel (${dAll}/${meta.verses})`);
+        cBtn.addEventListener("click", () => cancelChapterDownload(ch, reciter));
+        chAudioHolder.append(cBtn);
+      } else if (mKey === "done") {
+        const delBtn = el("button", "btn btn-ghost", "✓ Offline audio · 🗑 Delete");
+        delBtn.title = `All ${meta.verses} verses cached for ${RECITERS[reciter]} — tap to delete`;
+        delBtn.addEventListener("click", () => removeChapterAudio(ch, reciter, paintChAudio));
+        chAudioHolder.append(delBtn);
+      } else if (mKey.startsWith("partial")) {
+        const resBtn = el("button", "btn btn-ghost", `⤓ Save audio (${chAudioCached}/${meta.verses})`);
+        resBtn.addEventListener("click", () => startChapterDownload(ch, reciter, paintChAudio));
+        const delBtn = el("button", "btn btn-stop", "🗑 Delete audio");
+        delBtn.addEventListener("click", () => removeChapterAudio(ch, reciter, paintChAudio));
+        chAudioHolder.append(resBtn, delBtn);
+      } else {
+        const dlBtn = el("button", "btn btn-ghost", "⤓ Download audio");
+        dlBtn.title = `Save all ${meta.verses} verses of Surah ${meta.name} for offline playback`;
+        dlBtn.addEventListener("click", () => startChapterDownload(ch, reciter, paintChAudio));
+        chAudioHolder.append(dlBtn);
+      }
+    };
+
+    const refreshChAudioControl = async () => {
+      if (typeof caches === "undefined") return;
+      const reciter = reciterSel.value;
+      chAudioMode = null;
+      try {
+        const cache = await caches.open(cacheName(reciter));
+        const keys = await cache.keys();
+        const uSet = new Set(keys.map((r) => r.url));
+        let cnt = 0;
+        for (let v = 1; v <= meta.verses; v++) if (uSet.has(audioUrl(ch, v, reciter))) cnt++;
+        chAudioCached = cnt;
+      } catch {
+        chAudioCached = 0;
+      }
+      const existingJob = chapterDownloadJobs[`${reciter}:${ch}`];
+      if (existingJob) existingJob.onUpdate = paintChAudio;
+      paintChAudio(existingJob, false);
+    };
 
     const arBtn = el("button", "btn btn-ghost" + (document.body.classList.contains("show-ar") ? " on" : ""), "Arabic");
     arBtn.id = "ar-btn";
@@ -1603,7 +1966,7 @@
     view3dBtn.title = "Explore this chapter's verses in the 3D Cosmos visualiser";
     view3dBtn.style.textDecoration = "none";
 
-    controls.append(reciterLabel, repeatLabel, gapLabel, playBtn, arBtn, translitBtn, enBtn, wordsBtn, practiceBtn, view3dBtn);
+    controls.append(reciterLabel, repeatLabel, gapLabel, playBtn, chAudioHolder, arBtn, translitBtn, enBtn, wordsBtn, practiceBtn, view3dBtn);
     head.append(controls, practiceTools);
 
     // Memorisation parts (long surahs only): a strip of chips plus a tick per part.
@@ -1638,6 +2001,7 @@
       head.append(stripWrap);
     }
     view.append(head);
+    refreshChAudioControl();
 
     const headerAt = {};
     for (const p of parts) headerAt[p.start] = p;
