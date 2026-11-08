@@ -1,1 +1,121 @@
-{"ch": 72, "verses": [{"n": 1, "tl": "Bismillaahir-Rahmaanir-Raheem"}, {"n": 2, "tl": "Qul oohiya ilayya annahu istama'a nafarun minal-jinni faqaaloo innaa sami'naa qur'aanan ajabaa"}, {"n": 3, "tl": "Yahdee ilar-rushdi fa-aamannaa bihi wa lan nushrika birabbinaa ahadaa"}, {"n": 4, "tl": "Wa annahu ta'aalaa jaddu rabbinaa mat-takhadha saahibatan wa laa waladaa"}, {"n": 5, "tl": "Wa annahu kaana yaqoolu safeehunaa alaa Allaahi shatataa"}, {"n": 6, "tl": "Wa annaa zanannaa an lan taqoolal-insu wal-jinnu alaa Allaahi kadhibaa"}, {"n": 7, "tl": "Wa annahu kaana rijaalun minal-insi ya'oodhoona birijaalin minal-jinni fazaadoohum rahaqaa"}, {"n": 8, "tl": "Wa annahum zannoo kamaa zanantum an lan yab'atha Allaahu ahadaa"}, {"n": 9, "tl": "Wa annaa lamasnas-samaa'a fawajadnaahaa muli'at harasan shadeedan wa shuhubaa"}, {"n": 10, "tl": "Wa annaa kunnaa naq'udu minhaa maqaa'ida lis-sam'i faman yastami'il-aana yajid lahu shihaaban rasadaa"}, {"n": 11, "tl": "Wa annaa laa nadree asharrun ureeda biman fil-ardi am araada bihim rabbuhum rashadaa"}, {"n": 12, "tl": "Wa annaa minnas-saalihoona wa minnaa doona dhaalika kunnaa taraa'iqa qidadaa"}, {"n": 13, "tl": "Wa annaa zanannaa an lan nu'jiza Allaaha fil-ardi wa lan nu'jizahu harabaa"}, {"n": 14, "tl": "Wa annaa lammaa sami'nal-hudaa aamannaa bihi faman yu'min birabbihi falaa yakhaafu bakhsan wa laa rahaqaa"}, {"n": 15, "tl": "Wa annaa minnal-muslimoona wa minnal-qaasitoona faman aslama fa-ulaa'ika taharraw rashadaa"}, {"n": 16, "tl": "Wa ammal-qaasitoona fakaanoo lijahannama hatabaa"}, {"n": 17, "tl": "Wa allawi istaqaamoo alat-tareeqati l'asqaynaahum maa'an ghadaqaa"}, {"n": 18, "tl": "Linaftinahum feehi wa man yu'rid an dhikri rabbihi yaslukhu adhaaban sa'adaa"}, {"n": 19, "tl": "Wa annal-masaajida Lillaahi falaa tad'oo ma'a Allaahi ahadaa"}, {"n": 20, "tl": "Wa annahu lammaa qaama abdu Allaahi yad'oohu kaadoo yakoonoona alayhi libadaa"}, {"n": 21, "tl": "Qul innamaa ad'oo rabbee wa laa ushriku bihi ahadaa"}, {"n": 22, "tl": "Qul innee laa amliku lakum darran wa laa rashadaa"}, {"n": 23, "tl": "Qul innee lan yujeeranee mina Allaahi ahadun wa lan ajida min doonihi multahadaa"}, {"n": 24, "tl": "Illaa balaaghan mina Allaahi wa risaalaatihi wa man ya'si Allaaha wa rasoolahu fa-inna lahu naara jahannama khaalideena feehaa abadaa"}, {"n": 25, "tl": "Hattaa idhaa ra'aw maa yoo'adoona fasaya'lamoona man ad'afu naasiran wa aqallu adadaa"}, {"n": 26, "tl": "Qul in adree aqareebun maa too'adoona am yaj'alu lahu rabbee amadaa"}, {"n": 27, "tl": "Aalimul-ghaybi falaa yuzhiru alaa ghaybihi ahadaa"}, {"n": 28, "tl": "Illaa manir-tadaa min rasoolin fa-innahu yasluku min bayni yadayhi wa min khalfihi rasadaa"}, {"n": 29, "tl": "Liya'lama an qad ablaghoo risaalaati rabbihim wa ahaata bimaa ladayhim wa ahsaa kulla shay'in adadaa"}]}
+{
+  "ch": 72,
+  "verses": [
+    {
+      "n": 1,
+      "tl": "Bismillaahir-Rahmaanir-Raheem"
+    },
+    {
+      "n": 2,
+      "tl": "Qul oohiya ilayya annahu istama'a nafarun minal-jinni faqaaloo innaa sami'naa qur'aanan ajabaa"
+    },
+    {
+      "n": 3,
+      "tl": "Yahdee ilar-rushdi fa-aamannaa bihi wa lan nushrika birabbinaa ahadaa"
+    },
+    {
+      "n": 4,
+      "tl": "Wa annahu ta'aalaa jaddu rabbinaa mat-takhadha saahibatan wa laa waladaa"
+    },
+    {
+      "n": 5,
+      "tl": "Wa annahu kaana yaqoolu safeehunaa alaa Allaahi shatataa"
+    },
+    {
+      "n": 6,
+      "tl": "Wa annaa zanannaa an lan taqoolal-insu wal-jinnu alaa Allaahi kadhibaa"
+    },
+    {
+      "n": 7,
+      "tl": "Wa annahu kaana rijaalun minal-insi ya'oodhoona birijaalin minal-jinni fazaadoohum rahaqaa"
+    },
+    {
+      "n": 8,
+      "tl": "Wa annahum zannoo kamaa zanantum an lan yab'atha Allaahu ahadaa"
+    },
+    {
+      "n": 9,
+      "tl": "Wa annaa lamasnas-samaa'a fawajadnaahaa muli'at harasan shadeedan wa shuhubaa"
+    },
+    {
+      "n": 10,
+      "tl": "Wa annaa kunnaa naq'udu minhaa maqaa'ida lis-sam'i faman yastami'il-aana yajid lahu shihaaban rasadaa"
+    },
+    {
+      "n": 11,
+      "tl": "Wa annaa laa nadree asharrun ureeda biman fil-ardi am araada bihim rabbuhum rashadaa"
+    },
+    {
+      "n": 12,
+      "tl": "Wa annaa minnas-saalihoona wa minnaa doona dhaalika kunnaa taraa'iqa qidadaa"
+    },
+    {
+      "n": 13,
+      "tl": "Wa annaa zanannaa an lan nu'jiza Allaaha fil-ardi wa lan nu'jizahu harabaa"
+    },
+    {
+      "n": 14,
+      "tl": "Wa annaa lammaa sami'nal-hudaa aamannaa bihi faman yu'min birabbihi falaa yakhaafu bakhsan wa laa rahaqaa"
+    },
+    {
+      "n": 15,
+      "tl": "Wa annaa minnal-muslimoona wa minnal-qaasitoona faman aslama fa-ulaa'ika taharraw rashadaa"
+    },
+    {
+      "n": 16,
+      "tl": "Wa ammal-qaasitoona fakaanoo lijahannama hatabaa"
+    },
+    {
+      "n": 17,
+      "tl": "Wa allawi istaqaamoo alat-tareeqati l'asqaynaahum maa'an ghadaqaa"
+    },
+    {
+      "n": 18,
+      "tl": "Linaftinahum feehi wa man yu'rid an dhikri rabbihi yaslukhu adhaaban sa'adaa"
+    },
+    {
+      "n": 19,
+      "tl": "Wa annal-masaajida Lillaahi falaa tad'oo ma'a Allaahi ahadaa"
+    },
+    {
+      "n": 20,
+      "tl": "Wa annahu lammaa qaama abdu Allaahi yad'oohu kaadoo yakoonoona alayhi libadaa"
+    },
+    {
+      "n": 21,
+      "tl": "Qul innamaa ad'oo rabbee wa laa ushriku bihi ahadaa"
+    },
+    {
+      "n": 22,
+      "tl": "Qul innee laa amliku lakum darran wa laa rashadaa"
+    },
+    {
+      "n": 23,
+      "tl": "Qul innee lan yujeeranee minallaahi ahadun wa lan ajida min doonihi multahadaa"
+    },
+    {
+      "n": 24,
+      "tl": "Illaa balaaghan minallaahi wa risaalaatihi wa man ya'si Allaaha wa rasoolahu fa-inna lahu naara jahannama khaalideena feehaa abadaa"
+    },
+    {
+      "n": 25,
+      "tl": "Hattaa idhaa ra'aw maa yoo'adoona fasaya'lamoona man ad'afu naasiran wa aqallu adadaa"
+    },
+    {
+      "n": 26,
+      "tl": "Qul in adree aqareebun maa too'adoona am yaj'alu lahu rabbee amadaa"
+    },
+    {
+      "n": 27,
+      "tl": "Aalimul-ghaybi falaa yuzhiru alaa ghaybihi ahadaa"
+    },
+    {
+      "n": 28,
+      "tl": "Illaa manir-tadaa min rasoolin fa-innahu yasluku min bayni yadayhi wa min khalfihi rasadaa"
+    },
+    {
+      "n": 29,
+      "tl": "Liya'lama an qad ablaghoo risaalaati rabbihim wa ahaata bimaa ladayhim wa ahsaa kulla shay'in adadaa"
+    }
+  ]
+}

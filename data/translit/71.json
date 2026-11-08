@@ -1,1 +1,121 @@
-{"ch": 71, "verses": [{"n": 1, "tl": "Bismillaahir-Rahmaanir-Raheem"}, {"n": 2, "tl": "Innaa arsalnaa noohan ilaa qawmihi an andhir qawmaka min qabli an ya'tiyahum adhaabun aleem"}, {"n": 3, "tl": "Qaala yaa qawmi innee lakum nadheerun mubeen"}, {"n": 4, "tl": "Ani-budoo Allaaha wattaqoohu wa atee'oon"}, {"n": 5, "tl": "Yaghfir lakum min dhunoobikum wa yu'uakhkhirkum ilaa ajalin musamman inna ajala Allaahi idhaa jaa'a laa yu'uakhkharu law kuntum ta'lamoon"}, {"n": 6, "tl": "Qaala rabbi innee da'awtu qawmee laylan wa nahaaraa"}, {"n": 7, "tl": "Falam yazidhum du'aa'ee illaa firaaraa"}, {"n": 8, "tl": "Wa innee kullamaa da'awtuhum litaghfira lahum ja'aloo asaabi'ahum fee aadhaanihim wastaghshaw thiyaabahum wa asarroo wastakbaroo istikbaaraa"}, {"n": 9, "tl": "Thumma innee da'awtuhum jihaaraa"}, {"n": 10, "tl": "Thumma innee a'lantu lahum wa asrartu lahum israaraa"}, {"n": 11, "tl": "Faqultu istaghfiroo rabbakum innahu kaana ghaffaaraa"}, {"n": 12, "tl": "Yursilis-samaa'a alaykum midraaraa"}, {"n": 13, "tl": "Wa yumdidkum bi-amwaalin wa baneena wa yaj'al lakum jannaatin wa yaj'al lakum anhaaraa"}, {"n": 14, "tl": "Maa lakum laa tarjoona Lillaahi waqaaraa"}, {"n": 15, "tl": "Wa qad khalaqakum atwaaraa"}, {"n": 16, "tl": "Alam taraw kayfa khalaqa Allaahu sab'a samaawaatin tibaaqaa"}, {"n": 17, "tl": "Wa ja'alal-qamara feehinna nooran wa ja'alash-shamsa siraajaa"}, {"n": 18, "tl": "Wallaahu anbatakum minal-ardi nabaataa"}, {"n": 19, "tl": "Thumma yu'eedukum feehaa wa yukhrijukum ikhraajaa"}, {"n": 20, "tl": "Wallaahu ja'ala lakumul-arda bisaataa"}, {"n": 21, "tl": "Litaslukoo minhaa subulan fijaajaa"}, {"n": 22, "tl": "Qaala noohun rabbi innahum asawnee wattaba'oo man lam yazidhu maaluhu wa waladuhu illaa khasaaraa"}, {"n": 23, "tl": "Wa makaroo makran kubbaaraa"}, {"n": 24, "tl": "Wa qaaloo laa tadharunna aalihatakum wa laa tadharunna waddan wa laa suwaa'an wa laa yaghootha wa ya'ooqa wa nasraa"}, {"n": 25, "tl": "Wa qad adalloo katheeran wa laa tazidiz-zaalimeena illaa dalaalaa"}, {"n": 26, "tl": "Mimmaa khatee'aatihim ughriqoo fa-udkhiloo naaran falam yajidoo lahum min doonillaahi ansaaraa"}, {"n": 27, "tl": "Wa qaala noohun rabbi laa tadhar alal-ardi minal-kaafireena dayyaaraa"}, {"n": 28, "tl": "Innaka in tadharhum yudilloo ibaadaka wa laa yalidoo illaa faajiran kaffaaraa"}, {"n": 29, "tl": "Rabbi ighfir lee wa liwaalidayya wa liman dakhala baytiya mu'minan wa lilmu'mineena wal-mu'minaati wa laa tazidiz-zaalimeena illaa tabaaraa"}]}
+{
+  "ch": 71,
+  "verses": [
+    {
+      "n": 1,
+      "tl": "Bismillaahir-Rahmaanir-Raheem"
+    },
+    {
+      "n": 2,
+      "tl": "Innaa arsalnaa noohan ilaa qawmihi an andhir qawmaka min qabli an ya'tiyahum adhaabun aleem"
+    },
+    {
+      "n": 3,
+      "tl": "Qaala yaa qawmi innee lakum nadheerun mubeen"
+    },
+    {
+      "n": 4,
+      "tl": "Ani-budoo Allaaha wattaqoohu wa atee'oon"
+    },
+    {
+      "n": 5,
+      "tl": "Yaghfir lakum min dhunoobikum wa yu'akhkhirkum ilaa ajalin musamman inna ajala Allaahi idhaa jaa'a laa yu'akhkharu law kuntum ta'lamoon"
+    },
+    {
+      "n": 6,
+      "tl": "Qaala rabbi innee da'awtu qawmee laylan wa nahaaraa"
+    },
+    {
+      "n": 7,
+      "tl": "Falam yazidhum du'aa'ee illaa firaaraa"
+    },
+    {
+      "n": 8,
+      "tl": "Wa innee kullamaa da'awtuhum litaghfira lahum ja'aloo asaabi'ahum fee aadhaanihim wastaghshaw thiyaabahum wa asarroo wastakbaroo istikbaaraa"
+    },
+    {
+      "n": 9,
+      "tl": "Thumma innee da'awtuhum jihaaraa"
+    },
+    {
+      "n": 10,
+      "tl": "Thumma innee a'lantu lahum wa asrartu lahum israaraa"
+    },
+    {
+      "n": 11,
+      "tl": "Faqultu istaghfiroo rabbakum innahu kaana ghaffaaraa"
+    },
+    {
+      "n": 12,
+      "tl": "Yursilis-samaa'a alaykum midraaraa"
+    },
+    {
+      "n": 13,
+      "tl": "Wa yumdidkum bi-amwaalin wa baneena wa yaj'al lakum jannaatin wa yaj'al lakum anhaaraa"
+    },
+    {
+      "n": 14,
+      "tl": "Maa lakum laa tarjoona Lillaahi waqaaraa"
+    },
+    {
+      "n": 15,
+      "tl": "Wa qad khalaqakum atwaaraa"
+    },
+    {
+      "n": 16,
+      "tl": "Alam taraw kayfa khalaqa Allaahu sab'a samaawaatin tibaaqaa"
+    },
+    {
+      "n": 17,
+      "tl": "Wa ja'alal-qamara feehinna nooran wa ja'alash-shamsa siraajaa"
+    },
+    {
+      "n": 18,
+      "tl": "Wallaahu anbatakum minal-ardi nabaataa"
+    },
+    {
+      "n": 19,
+      "tl": "Thumma yu'eedukum feehaa wa yukhrijukum ikhraajaa"
+    },
+    {
+      "n": 20,
+      "tl": "Wallaahu ja'ala lakumul-arda bisaataa"
+    },
+    {
+      "n": 21,
+      "tl": "Litaslukoo minhaa subulan fijaajaa"
+    },
+    {
+      "n": 22,
+      "tl": "Qaala noohun rabbi innahum asawnee wattaba'oo man lam yazidhu maaluhu wa waladuhu illaa khasaaraa"
+    },
+    {
+      "n": 23,
+      "tl": "Wa makaroo makran kubbaaraa"
+    },
+    {
+      "n": 24,
+      "tl": "Wa qaaloo laa tadharunna aalihatakum wa laa tadharunna waddan wa laa suwaa'an wa laa yaghootha wa ya'ooqa wa nasraa"
+    },
+    {
+      "n": 25,
+      "tl": "Wa qad adalloo katheeran wa laa tazidiz-zaalimeena illaa dalaalaa"
+    },
+    {
+      "n": 26,
+      "tl": "Mimmaa khatee'aatihim ughriqoo fa-udkhiloo naaran falam yajidoo lahum min doonillaahi ansaaraa"
+    },
+    {
+      "n": 27,
+      "tl": "Wa qaala noohun rabbi laa tadhar alal-ardi minal-kaafireena dayyaaraa"
+    },
+    {
+      "n": 28,
+      "tl": "Innaka in tadharhum yudilloo ibaadaka wa laa yalidoo illaa faajiran kaffaaraa"
+    },
+    {
+      "n": 29,
+      "tl": "Rabbi ighfir lee wa liwaalidayya wa liman dakhala baytiya mu'minan wa lilmu'mineena wal-mu'minaati wa laa tazidiz-zaalimeena illaa tabaaraa"
+    }
+  ]
+}

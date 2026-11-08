@@ -1,1 +1,185 @@
-{"ch": 70, "verses": [{"n": 1, "tl": "Bismillaahir-Rahmaanir-Raheem"}, {"n": 2, "tl": "Sa'ala saa'ilun bi-adhaabin waaqi"}, {"n": 3, "tl": "Lilkaafiryna laysa lahu daafi"}, {"n": 4, "tl": "Mina Allaahi dhil-ma'aarij"}, {"n": 5, "tl": "Ta'rujul-malaa'ikatu war-roohu ilayhi fee yawmin kaana miqdaaruhu khamseena alfa sanah"}, {"n": 6, "tl": "Fasbir sabran jameelaa"}, {"n": 7, "tl": "Innahum yarawnahu ba'eedaa"}, {"n": 8, "tl": "Wa naraahu qareebaa"}, {"n": 9, "tl": "Yawma takoonus-samaa'u kal-muhl"}, {"n": 10, "tl": "Wa takoonul-jibaalu kal-ihn"}, {"n": 11, "tl": "Wa laa yas'alu hameemun hameemaa"}, {"n": 12, "tl": "Yubassaroonahum yawaddul-mujrimu law yaftadee min adhaabi yawmi'idhin bibaneeh"}, {"n": 13, "tl": "Wa saahibatihi wa akheeh"}, {"n": 14, "tl": "Wa faseelatihil-latee tu'uwyh"}, {"n": 15, "tl": "Wa man fil-ardi jamee'an thumma yunjeeh"}, {"n": 16, "tl": "Kallaa innahaa lazaa"}, {"n": 17, "tl": "Nazzaa'atan lish-shawaa"}, {"n": 18, "tl": "Tad'oo man adbara wa tawallaa"}, {"n": 19, "tl": "Wa jama'a fa-aw'aa"}, {"n": 20, "tl": "Innal-insaana khuliqa haloo'aa"}, {"n": 21, "tl": "Idhaa massahush-sharru jazoo'aa"}, {"n": 22, "tl": "Wa idhaa massahul-khayru manoo'aa"}, {"n": 23, "tl": "Illal-musalleen"}, {"n": 24, "tl": "Al-ladheena hum alaa salaatihim daa'imoon"}, {"n": 25, "tl": "Wal-ladheena fee amwaalihim haqqun ma'loom"}, {"n": 26, "tl": "Lis-saa'ili wal-mahroom"}, {"n": 27, "tl": "Wal-ladheena yusaddiqoona biyawmid-deen"}, {"n": 28, "tl": "Wal-ladheena hum min adhaabi rabbihim mushfiqoon"}, {"n": 29, "tl": "Inna adhaaba rabbihim ghayru ma'moon"}, {"n": 30, "tl": "Wal-ladheena hum lifuroojihim haafizoon"}, {"n": 31, "tl": "Illaa alaa azwaajihim aw maa malakat aymaanuhum fa-innahum ghayru maloomeen"}, {"n": 32, "tl": "Famani ibtaghaa waraa'a dhaalika fa-ulaa'ika humul-aadoon"}, {"n": 33, "tl": "Wal-ladheena hum li'maanaatihim wa ahdihim raa'oon"}, {"n": 34, "tl": "Wal-ladheena hum bishahaadaatihim qaa'imoon"}, {"n": 35, "tl": "Wal-ladheena hum alaa salaatihim yuhaafizoon"}, {"n": 36, "tl": "Ulaa'ika fee jannaatin mukramoon"}, {"n": 37, "tl": "Famaalil-ladheena kafaroo qibalaka muhti'een"}, {"n": 38, "tl": "Anil-yameeni wa anish-shimaali izeen"}, {"n": 39, "tl": "Ayatma'u kullu imri'in minhum an yudkhala jannata na'eem"}, {"n": 40, "tl": "Kallaa innaa khalaqnaahum mimmaa ya'lamoon"}, {"n": 41, "tl": "Falaa uqsimu birabbil-mashaariqi wal-maghaaribi innaa laqaadiroon"}, {"n": 42, "tl": "Alaa an nubaddila khayran minhum wa maa nahnu bimasbooqeen"}, {"n": 43, "tl": "Fadharhum yakhoodoo wa yal-aboo hattaa yulaaqoo yawmahumul-ladhee yoo'adoon"}, {"n": 44, "tl": "Yawma yakhrujoona minal-ajdaathi siraa'an ka'annahum ilaa nusubin yoofidoon"}, {"n": 45, "tl": "Khaashi'atan absaaruhum tarhaquhum dhillatun dhaalikal-yawmul-ladhee kaanoo yoo'adoon"}]}
+{
+  "ch": 70,
+  "verses": [
+    {
+      "n": 1,
+      "tl": "Bismillaahir-Rahmaanir-Raheem"
+    },
+    {
+      "n": 2,
+      "tl": "Sa'ala saa'ilun bi-adhaabin waaqi"
+    },
+    {
+      "n": 3,
+      "tl": "Lilkaafireena laysa lahu daafi"
+    },
+    {
+      "n": 4,
+      "tl": "Minallaahi dhil-ma'aarij"
+    },
+    {
+      "n": 5,
+      "tl": "Ta'rujul-malaa'ikatu war-roohu ilayhi fee yawmin kaana miqdaaruhu khamseena alfa sanah"
+    },
+    {
+      "n": 6,
+      "tl": "Fasbir sabran jameelaa"
+    },
+    {
+      "n": 7,
+      "tl": "Innahum yarawnahu ba'eedaa"
+    },
+    {
+      "n": 8,
+      "tl": "Wa naraahu qareebaa"
+    },
+    {
+      "n": 9,
+      "tl": "Yawma takoonus-samaa'u kal-muhl"
+    },
+    {
+      "n": 10,
+      "tl": "Wa takoonul-jibaalu kal-ihn"
+    },
+    {
+      "n": 11,
+      "tl": "Wa laa yas'alu hameemun hameemaa"
+    },
+    {
+      "n": 12,
+      "tl": "Yubassaroonahum yawaddul-mujrimu law yaftadee min adhaabi yawma'idhin bibaneeh"
+    },
+    {
+      "n": 13,
+      "tl": "Wa saahibatihi wa akheeh"
+    },
+    {
+      "n": 14,
+      "tl": "Wa faseelatihil-latee tu'weeh"
+    },
+    {
+      "n": 15,
+      "tl": "Wa man fil-ardi jamee'an thumma yunjeeh"
+    },
+    {
+      "n": 16,
+      "tl": "Kallaa innahaa lazaa"
+    },
+    {
+      "n": 17,
+      "tl": "Nazzaa'atan lish-shawaa"
+    },
+    {
+      "n": 18,
+      "tl": "Tad'oo man adbara wa tawallaa"
+    },
+    {
+      "n": 19,
+      "tl": "Wa jama'a fa-aw'aa"
+    },
+    {
+      "n": 20,
+      "tl": "Innal-insaana khuliqa haloo'aa"
+    },
+    {
+      "n": 21,
+      "tl": "Idhaa massahush-sharru jazoo'aa"
+    },
+    {
+      "n": 22,
+      "tl": "Wa idhaa massahul-khayru manoo'aa"
+    },
+    {
+      "n": 23,
+      "tl": "Illal-musalleen"
+    },
+    {
+      "n": 24,
+      "tl": "Al-ladheena hum alaa salaatihim daa'imoon"
+    },
+    {
+      "n": 25,
+      "tl": "Wal-ladheena fee amwaalihim haqqun ma'loom"
+    },
+    {
+      "n": 26,
+      "tl": "Lis-saa'ili wal-mahroom"
+    },
+    {
+      "n": 27,
+      "tl": "Wal-ladheena yusaddiqoona biyawmid-deen"
+    },
+    {
+      "n": 28,
+      "tl": "Wal-ladheena hum min adhaabi rabbihim mushfiqoon"
+    },
+    {
+      "n": 29,
+      "tl": "Inna adhaaba rabbihim ghayru ma'moon"
+    },
+    {
+      "n": 30,
+      "tl": "Wal-ladheena hum lifuroojihim haafizoon"
+    },
+    {
+      "n": 31,
+      "tl": "Illaa alaa azwaajihim aw maa malakat aymaanuhum fa-innahum ghayru maloomeen"
+    },
+    {
+      "n": 32,
+      "tl": "Famani ibtaghaa waraa'a dhaalika fa-ulaa'ika humul-aadoon"
+    },
+    {
+      "n": 33,
+      "tl": "Wal-ladheena hum li-amaanaatihim wa ahdihim raa'oon"
+    },
+    {
+      "n": 34,
+      "tl": "Wal-ladheena hum bishahaadaatihim qaa'imoon"
+    },
+    {
+      "n": 35,
+      "tl": "Wal-ladheena hum alaa salaatihim yuhaafizoon"
+    },
+    {
+      "n": 36,
+      "tl": "Ulaa'ika fee jannaatin mukramoon"
+    },
+    {
+      "n": 37,
+      "tl": "Famaalil-ladheena kafaroo qibalaka muhti'een"
+    },
+    {
+      "n": 38,
+      "tl": "Anil-yameeni wa anish-shimaali izeen"
+    },
+    {
+      "n": 39,
+      "tl": "Ayatma'u kullu imri'in minhum an yudkhala jannata na'eem"
+    },
+    {
+      "n": 40,
+      "tl": "Kallaa innaa khalaqnaahum mimmaa ya'lamoon"
+    },
+    {
+      "n": 41,
+      "tl": "Falaa uqsimu birabbil-mashaariqi wal-maghaaribi innaa laqaadiroon"
+    },
+    {
+      "n": 42,
+      "tl": "Alaa an nubaddila khayran minhum wa maa nahnu bimasbooqeen"
+    },
+    {
+      "n": 43,
+      "tl": "Fadharhum yakhoodoo wa yal-aboo hattaa yulaaqoo yawmahumul-ladhee yoo'adoon"
+    },
+    {
+      "n": 44,
+      "tl": "Yawma yakhrujoona minal-ajdaathi siraa'an ka'annahum ilaa nusubin yoofidoon"
+    },
+    {
+      "n": 45,
+      "tl": "Khaashi'atan absaaruhum tarhaquhum dhillatun dhaalikal-yawmul-ladhee kaanoo yoo'adoon"
+    }
+  ]
+}

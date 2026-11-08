@@ -1675,7 +1675,7 @@
 
       <section>
         <h2>App version</h2>
-        <p>Build: <b>v1.20</b> (shell: <code>qm-shell-v20</code> · data: <code>qm-data-v1</code>).
+        <p>Build: <b>v1.21</b> (shell: <code>qm-shell-v21</code> · data: <code>qm-data-v1</code>).
         Automatic offline updates are active via <code>data/manifest.json</code>.</p>
       </section>
       <section>

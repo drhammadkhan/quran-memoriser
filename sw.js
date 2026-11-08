@@ -17,7 +17,7 @@
  *  - Recitation audio: never intercepted — managed by the in-app
  *    "Offline audio" downloads (separate caches).
  */
-const SHELL = "qm-shell-v20";
+const SHELL = "qm-shell-v21";
 const DATA = "qm-data-v1";
 const CORE = [
   "./",

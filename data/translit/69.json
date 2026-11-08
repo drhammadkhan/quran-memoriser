@@ -1,1 +1,217 @@
-{"ch": 69, "verses": [{"n": 1, "tl": "Bismillaahir-Rahmaanir-Raheem"}, {"n": 2, "tl": "Al-haaqqah"}, {"n": 3, "tl": "Mal-haaqqah"}, {"n": 4, "tl": "Wa maa adraaka mal-haaqqah"}, {"n": 5, "tl": "Kadhdhabat thamoodu wa aadun bil-qaari'ah"}, {"n": 6, "tl": "Fa-ammaa thamoodu fa-uhlikoo bit-taaghiyah"}, {"n": 7, "tl": "Wa ammaa aadun fa-uhlikoo bireehin sarsarin aatiyah"}, {"n": 8, "tl": "Sakhkharahaa alayhim sab'a layaalin wa thamaaniyata ayyaamin husooman fataral-qawma feehaa sar'aa ka'annahum a'jaazu nakhlin khaawiyah"}, {"n": 9, "tl": "Fahal taraa lahum min baaqiyah"}, {"n": 10, "tl": "Wa jaa'a fir'awnu wa man qablahu wal-mu'tafikaatu bil-khaati'ah"}, {"n": 11, "tl": "Fa-asaw rasoola rabbihim fa-akhadhahum akhdhatan raabiyah"}, {"n": 12, "tl": "Innaa lammaa taghal-maa'u hamalnaakum fil-jaariyah"}, {"n": 13, "tl": "Linaj'alahaa lakum tadhkiratan wa ta'iyahaa udhunun waa'iyah"}, {"n": 14, "tl": "Fa-idhaa nufikha fis-soori nafkhatun waahidah"}, {"n": 15, "tl": "Wa humilatil-ardu wal-jibaalu fadukkataa dakkatan waahidah"}, {"n": 16, "tl": "Fayawma'idhin waqa'atil-waaqi'ah"}, {"n": 17, "tl": "Wanshaqqatis-samaa'u fahiya yawma'idhin waahiyah"}, {"n": 18, "tl": "Wal-malaku alaa arjaa'ihaa wa yahmilu arsha rabbika fawqahum yawma'idhin thamaaniyah"}, {"n": 19, "tl": "Yawma'idhin tu'radoona laa takhfaa minkum khaafiyah"}, {"n": 20, "tl": "Fa-ammaa man ootiya kitaabahu biyameenihi fayaqoolu haa'uum iqra'oo kitaabee"}, {"n": 21, "tl": "Innee zanantu annee mulaaqin hisaabiyah"}, {"n": 22, "tl": "Fahuwa fee eeshatin raadiyah"}, {"n": 23, "tl": "Fee jannatin aaliyah"}, {"n": 24, "tl": "Qutoofuhaa daaniyah"}, {"n": 25, "tl": "Kuloo washraboo hanee'an bimaa aslaftum fil-ayyaamil-khaaliyah"}, {"n": 26, "tl": "Wa ammaa man ootiya kitaabahu bishimaalihi fayaqoolu yaa laytanee lam oota kitaabeeh"}, {"n": 27, "tl": "Wa lam adri maa hisaabeeh"}, {"n": 28, "tl": "Yaa laytahaa kaanatil-qaadiyah"}, {"n": 29, "tl": "Maa aghnaa annee maaleeh"}, {"n": 30, "tl": "Halaka annee sultaaneeh"}, {"n": 31, "tl": "Khudhoohu faghullooh"}, {"n": 32, "tl": "Thummal-jaheema sallooh"}, {"n": 33, "tl": "Thumma fee silsilatin dhar'uhaa sab'oona dhiraa'an faslukooh"}, {"n": 34, "tl": "Innahu kaana laa yu'minu Billaahil-azeem"}, {"n": 35, "tl": "Wa laa yahuddu alaa ta'aamil-miskeen"}, {"n": 36, "tl": "Falaysa lahul-yawma haahunaa hameem"}, {"n": 37, "tl": "Wa laa ta'aamun illaa min ghisleen"}, {"n": 38, "tl": "Laa ya'kuluhu illal-khaati'oon"}, {"n": 39, "tl": "Falaa uqsimu bimaa tubsiroon"}, {"n": 40, "tl": "Wa maa laa tubsiroon"}, {"n": 41, "tl": "Innahu laqawlu rasoolin kareem"}, {"n": 42, "tl": "Wa maa huwa biqawli shaa'irin qaleelan maa tu'minoon"}, {"n": 43, "tl": "Wa laa biqawli kaahinin qaleelan maa tadhakkaroon"}, {"n": 44, "tl": "Tanzeelun min rabbil-aalameen"}, {"n": 45, "tl": "Wa law taqawwala alaynaa ba'dal-aqaaweel"}, {"n": 46, "tl": "La-akhadhnaa minhu bil-yameen"}, {"n": 47, "tl": "Thumma laqata'naa minhul-wateen"}, {"n": 48, "tl": "Famaa minkum min ahadin anhu haajizeen"}, {"n": 49, "tl": "Wa innahu latadhkiratun lilmuttaqeen"}, {"n": 50, "tl": "Wa innaa lana'lamu anna minkum mukadhdhibeen"}, {"n": 51, "tl": "Wa innahu lahasratun alal-kaafireen"}, {"n": 52, "tl": "Wa innahu lahaqqul-yaqeen"}, {"n": 53, "tl": "Fasabbih biaasmi rabbikal-azeem"}]}
+{
+  "ch": 69,
+  "verses": [
+    {
+      "n": 1,
+      "tl": "Bismillaahir-Rahmaanir-Raheem"
+    },
+    {
+      "n": 2,
+      "tl": "Al-haaqqah"
+    },
+    {
+      "n": 3,
+      "tl": "Mal-haaqqah"
+    },
+    {
+      "n": 4,
+      "tl": "Wa maa adraaka mal-haaqqah"
+    },
+    {
+      "n": 5,
+      "tl": "Kadhdhabat thamoodu wa aadun bil-qaari'ah"
+    },
+    {
+      "n": 6,
+      "tl": "Fa-ammaa thamoodu fa-uhlikoo bit-taaghiyah"
+    },
+    {
+      "n": 7,
+      "tl": "Wa ammaa aadun fa-uhlikoo bireehin sarsarin aatiyah"
+    },
+    {
+      "n": 8,
+      "tl": "Sakhkharahaa alayhim sab'a layaalin wa thamaaniyata ayyaamin husooman fataral-qawma feehaa sar'aa ka'annahum a'jaazu nakhlin khaawiyah"
+    },
+    {
+      "n": 9,
+      "tl": "Fahal taraa lahum min baaqiyah"
+    },
+    {
+      "n": 10,
+      "tl": "Wa jaa'a fir'awnu wa man qablahu wal-mu'tafikaatu bil-khaati'ah"
+    },
+    {
+      "n": 11,
+      "tl": "Fa-asaw rasoola rabbihim fa-akhadhahum akhdhatan raabiyah"
+    },
+    {
+      "n": 12,
+      "tl": "Innaa lammaa taghal-maa'u hamalnaakum fil-jaariyah"
+    },
+    {
+      "n": 13,
+      "tl": "Linaj'alahaa lakum tadhkiratan wa ta'iyahaa udhunun waa'iyah"
+    },
+    {
+      "n": 14,
+      "tl": "Fa-idhaa nufikha fis-soori nafkhatun waahidah"
+    },
+    {
+      "n": 15,
+      "tl": "Wa humilatil-ardu wal-jibaalu fadukkataa dakkatan waahidah"
+    },
+    {
+      "n": 16,
+      "tl": "Fayawma'idhin waqa'atil-waaqi'ah"
+    },
+    {
+      "n": 17,
+      "tl": "Wanshaqqatis-samaa'u fahiya yawma'idhin waahiyah"
+    },
+    {
+      "n": 18,
+      "tl": "Wal-malaku alaa arjaa'ihaa wa yahmilu arsha rabbika fawqahum yawma'idhin thamaaniyah"
+    },
+    {
+      "n": 19,
+      "tl": "Yawma'idhin tu'radoona laa takhfaa minkum khaafiyah"
+    },
+    {
+      "n": 20,
+      "tl": "Fa-ammaa man ootiya kitaabahu biyameenihi fayaqoolu haa'umuq-ra'oo kitaabee"
+    },
+    {
+      "n": 21,
+      "tl": "Innee zanantu annee mulaaqin hisaabiyah"
+    },
+    {
+      "n": 22,
+      "tl": "Fahuwa fee eeshatin raadiyah"
+    },
+    {
+      "n": 23,
+      "tl": "Fee jannatin aaliyah"
+    },
+    {
+      "n": 24,
+      "tl": "Qutoofuhaa daaniyah"
+    },
+    {
+      "n": 25,
+      "tl": "Kuloo washraboo hanee'an bimaa aslaftum fil-ayyaamil-khaaliyah"
+    },
+    {
+      "n": 26,
+      "tl": "Wa ammaa man ootiya kitaabahu bishimaalihi fayaqoolu yaa laytanee lam oota kitaabeeh"
+    },
+    {
+      "n": 27,
+      "tl": "Wa lam adri maa hisaabeeh"
+    },
+    {
+      "n": 28,
+      "tl": "Yaa laytahaa kaanatil-qaadiyah"
+    },
+    {
+      "n": 29,
+      "tl": "Maa aghnaa annee maaleeh"
+    },
+    {
+      "n": 30,
+      "tl": "Halaka annee sultaaneeh"
+    },
+    {
+      "n": 31,
+      "tl": "Khudhoohu faghullooh"
+    },
+    {
+      "n": 32,
+      "tl": "Thummal-jaheema sallooh"
+    },
+    {
+      "n": 33,
+      "tl": "Thumma fee silsilatin dhar'uhaa sab'oona dhiraa'an faslukooh"
+    },
+    {
+      "n": 34,
+      "tl": "Innahu kaana laa yu'minu Billaahil-azeem"
+    },
+    {
+      "n": 35,
+      "tl": "Wa laa yahuddu alaa ta'aamil-miskeen"
+    },
+    {
+      "n": 36,
+      "tl": "Falaysa lahul-yawma haahunaa hameem"
+    },
+    {
+      "n": 37,
+      "tl": "Wa laa ta'aamun illaa min ghisleen"
+    },
+    {
+      "n": 38,
+      "tl": "Laa ya'kuluhu illal-khaati'oon"
+    },
+    {
+      "n": 39,
+      "tl": "Falaa uqsimu bimaa tubsiroon"
+    },
+    {
+      "n": 40,
+      "tl": "Wa maa laa tubsiroon"
+    },
+    {
+      "n": 41,
+      "tl": "Innahu laqawlu rasoolin kareem"
+    },
+    {
+      "n": 42,
+      "tl": "Wa maa huwa biqawli shaa'irin qaleelan maa tu'minoon"
+    },
+    {
+      "n": 43,
+      "tl": "Wa laa biqawli kaahinin qaleelan maa tadhakkaroon"
+    },
+    {
+      "n": 44,
+      "tl": "Tanzeelun min rabbil-aalameen"
+    },
+    {
+      "n": 45,
+      "tl": "Wa law taqawwala alaynaa ba'dal-aqaaweel"
+    },
+    {
+      "n": 46,
+      "tl": "La-akhadhnaa minhu bil-yameen"
+    },
+    {
+      "n": 47,
+      "tl": "Thumma laqata'naa minhul-wateen"
+    },
+    {
+      "n": 48,
+      "tl": "Famaa minkum min ahadin anhu haajizeen"
+    },
+    {
+      "n": 49,
+      "tl": "Wa innahu latadhkiratun lilmuttaqeen"
+    },
+    {
+      "n": 50,
+      "tl": "Wa innaa lana'lamu anna minkum mukadhdhibeen"
+    },
+    {
+      "n": 51,
+      "tl": "Wa innahu lahasratun alal-kaafireen"
+    },
+    {
+      "n": 52,
+      "tl": "Wa innahu lahaqqul-yaqeen"
+    },
+    {
+      "n": 53,
+      "tl": "Fasabbih bismi rabbikal-azeem"
+    }
+  ]
+}
