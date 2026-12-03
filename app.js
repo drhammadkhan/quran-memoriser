@@ -1675,7 +1675,7 @@
 
       <section>
         <h2>App version</h2>
-        <p>Build: <b>v1.21</b> (shell: <code>qm-shell-v21</code> · data: <code>qm-data-v1</code>).
+        <p>Build: <b>v1.22</b> (shell: <code>qm-shell-v22</code> · data: <code>qm-data-v1</code>).
         Automatic offline updates are active via <code>data/manifest.json</code>.</p>
       </section>
       <section>
@@ -2370,7 +2370,22 @@
     }, ch);
   }
 
+  function updateSalatButton(inSalat) {
+    const btn = document.getElementById("salat-btn");
+    if (!btn) return;
+    if (inSalat) {
+      btn.href = "#/";
+      btn.textContent = "📖 Quran";
+      btn.title = "Return to the Holy Quran chapters";
+    } else {
+      btn.href = "#/salat";
+      btn.textContent = "🕌 Salaat";
+      btn.title = "Memorise the Salat (Arabic prayer, translations, and post-prayer remembrances)";
+    }
+  }
+
   function route() {
+    updateSalatButton(location.hash === "#/salat");
     const vMatch = location.hash.match(/^#\/(?:visualise|cosmos)(?:\/(\d+))?$/);
     if (vMatch) {
       if (viewIsGrid) gridScrollY = window.scrollY;
