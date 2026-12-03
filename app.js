@@ -1675,7 +1675,7 @@
 
       <section>
         <h2>App version</h2>
-        <p>Build: <b>v1.22</b> (shell: <code>qm-shell-v22</code> · data: <code>qm-data-v1</code>).
+        <p>Build: <b>v1.23</b> (shell: <code>qm-shell-v23</code> · data: <code>qm-data-v1</code>).
         Automatic offline updates are active via <code>data/manifest.json</code>.</p>
       </section>
       <section>
@@ -2370,22 +2370,50 @@
     }, ch);
   }
 
-  function updateSalatButton(inSalat) {
-    const btn = document.getElementById("salat-btn");
-    if (!btn) return;
-    if (inSalat) {
-      btn.href = "#/";
-      btn.textContent = "📖 Quran";
-      btn.title = "Return to the Holy Quran chapters";
-    } else {
-      btn.href = "#/salat";
-      btn.textContent = "🕌 Salaat";
-      btn.title = "Memorise the Salat (Arabic prayer, translations, and post-prayer remembrances)";
+  function updateTopbarNav(hash) {
+    const salatBtn = document.getElementById("salat-btn");
+    if (salatBtn) {
+      if (hash === "#/salat") {
+        salatBtn.href = "#/";
+        salatBtn.textContent = "📖 Quran";
+        salatBtn.title = "Return to the Holy Quran chapters";
+      } else {
+        salatBtn.href = "#/salat";
+        salatBtn.textContent = "🕌 Salaat";
+        salatBtn.title = "Memorise the Salat (Arabic prayer, translations, and post-prayer remembrances)";
+      }
+    }
+    const qiblaBtn = document.getElementById("qibla-btn");
+    if (qiblaBtn) {
+      if (hash === "#/qibla") {
+        qiblaBtn.href = "#/";
+        qiblaBtn.textContent = "📖 Quran";
+        qiblaBtn.title = "Return to the Holy Quran chapters";
+      } else {
+        qiblaBtn.href = "#/qibla";
+        qiblaBtn.textContent = "🧭 Qibla";
+        qiblaBtn.title = "Find Qibla direction using smartphone GPS and compass";
+      }
     }
   }
 
+  function renderQibla() {
+    stopPlayback();
+    activeChapterRefresh = null;
+    const view = document.getElementById("view");
+    if (window.QuranQibla) {
+      window.QuranQibla.mount(view);
+    }
+    renderChips();
+  }
+
   function route() {
-    updateSalatButton(location.hash === "#/salat");
+    updateTopbarNav(location.hash);
+
+    if (location.hash !== "#/qibla" && window.QuranQibla) {
+      window.QuranQibla.unmount();
+    }
+
     const vMatch = location.hash.match(/^#\/(?:visualise|cosmos)(?:\/(\d+))?$/);
     if (vMatch) {
       if (viewIsGrid) gridScrollY = window.scrollY;
@@ -2415,6 +2443,12 @@
       viewIsGrid = false;
       currentChapter = null;
       renderSalat();
+    } else if (location.hash === "#/qibla") {
+      if (viewIsGrid) gridScrollY = window.scrollY;
+      else if (currentChapter != null) chapterScrollY[currentChapter] = window.scrollY;
+      viewIsGrid = false;
+      currentChapter = null;
+      renderQibla();
     } else if (location.hash === "#/about") {
       if (viewIsGrid) gridScrollY = window.scrollY;
       else if (currentChapter != null) chapterScrollY[currentChapter] = window.scrollY;

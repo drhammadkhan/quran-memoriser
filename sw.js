@@ -17,13 +17,14 @@
  *  - Recitation audio: never intercepted — managed by the in-app
  *    "Offline audio" downloads (separate caches).
  */
-const SHELL = "qm-shell-v22";
+const SHELL = "qm-shell-v23";
 const DATA = "qm-data-v1";
 const CORE = [
   "./",
   "index.html",
   "styles.css",
   "visualiser.js",
+  "qibla.js",
   "app.js",
   "manifest.webmanifest",
   "assets/ManzoorNaskh.ttf",
