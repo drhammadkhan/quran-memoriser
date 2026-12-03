@@ -79,85 +79,218 @@
     } catch {}
   }
 
-  // Build crisp SVG compass rose
+  // Build ornate Islamic Astrolabe / Rub el Hizb SVG compass rose
   function buildCompassSvg() {
+    const CX = 180;
+    const CY = 180;
+
+    // 1. Degree ticks (every 2.5° fine, 5° minor, 15° med, 30° major)
     const ticks = [];
     for (let deg = 0; deg < 360; deg += 5) {
       const major = deg % 30 === 0;
       const med = deg % 15 === 0 && !major;
-      const r1 = 136;
-      const r2 = major ? 122 : med ? 127 : 131;
+      const r1 = 152;
+      const r2 = major ? 139 : med ? 144 : 147.5;
       const rad = (deg - 90) * DEG;
-      const x1 = (160 + r1 * Math.cos(rad)).toFixed(2);
-      const y1 = (160 + r1 * Math.sin(rad)).toFixed(2);
-      const x2 = (160 + r2 * Math.cos(rad)).toFixed(2);
-      const y2 = (160 + r2 * Math.sin(rad)).toFixed(2);
+      const x1 = (CX + r1 * Math.cos(rad)).toFixed(2);
+      const y1 = (CY + r1 * Math.sin(rad)).toFixed(2);
+      const x2 = (CX + r2 * Math.cos(rad)).toFixed(2);
+      const y2 = (CY + r2 * Math.sin(rad)).toFixed(2);
       const cls = major ? "q-tick-major" : med ? "q-tick-med" : "q-tick-minor";
       ticks.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" />`);
     }
 
-    const cardinals = [
-      { label: "N", deg: 0, cls: "q-card-n" },
-      { label: "NE", deg: 45, cls: "q-card-sub" },
-      { label: "E", deg: 90, cls: "q-card-main" },
-      { label: "SE", deg: 135, cls: "q-card-sub" },
-      { label: "S", deg: 180, cls: "q-card-main" },
-      { label: "SW", deg: 225, cls: "q-card-sub" },
-      { label: "W", deg: 270, cls: "q-card-main" },
-      { label: "NW", deg: 315, cls: "q-card-sub" },
-    ];
-    const labels = cardinals.map(({ label, deg, cls }) => {
+    // 2. Engraved degree numerals every 30° (skipping 0, 90, 180, 270 where N/E/S/W sit)
+    const degNums = [];
+    for (let deg = 0; deg < 360; deg += 30) {
+      if (deg % 90 === 0) continue;
       const rad = (deg - 90) * DEG;
-      const r = cls === "q-card-sub" ? 105 : 103;
-      const x = (160 + r * Math.cos(rad)).toFixed(2);
-      const y = (160 + r * Math.sin(rad)).toFixed(2);
+      const r = 128;
+      const x = (CX + r * Math.cos(rad)).toFixed(2);
+      const y = (CY + r * Math.sin(rad)).toFixed(2);
+      degNums.push(
+        `<text x="${x}" y="${y}" class="q-deg-num" text-anchor="middle" dominant-baseline="central" transform="rotate(${deg} ${x} ${y})">${deg}</text>`
+      );
+    }
+
+    // 3. Decorative 8-point & 16-ray compass rose star (Rub el Hizb inspired)
+    const starPoints = (outerR, innerR, count, offsetDeg = 0) => {
+      const pts = [];
+      for (let i = 0; i < count * 2; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * (180 / count) + offsetDeg - 90) * DEG;
+        pts.push(`${(CX + r * Math.cos(a)).toFixed(2)},${(CY + r * Math.sin(a)).toFixed(2)}`);
+      }
+      return pts.join(" ");
+    };
+
+    // Two interlocking rotated squares for the Rub el Hizb (۞) filigree
+    const sqSize = 112;
+    const sqHalf = sqSize / 2;
+
+    // 4. Beaded filigree dots around inner ring
+    const beads = [];
+    for (let deg = 0; deg < 360; deg += 15) {
+      const rad = (deg - 90) * DEG;
+      const r = 93;
+      const x = (CX + r * Math.cos(rad)).toFixed(2);
+      const y = (CY + r * Math.sin(rad)).toFixed(2);
+      beads.push(`<circle cx="${x}" cy="${y}" r="${deg % 45 === 0 ? 1.8 : 1.0}" class="q-bead" />`);
+    }
+
+    // 5. Cardinal & intercardinal labels
+    const cardinals = [
+      { label: "N", deg: 0, cls: "q-card-n", r: 121 },
+      { label: "NE", deg: 45, cls: "q-card-sub", r: 112 },
+      { label: "E", deg: 90, cls: "q-card-main", r: 121 },
+      { label: "SE", deg: 135, cls: "q-card-sub", r: 112 },
+      { label: "S", deg: 180, cls: "q-card-main", r: 121 },
+      { label: "SW", deg: 225, cls: "q-card-sub", r: 112 },
+      { label: "W", deg: 270, cls: "q-card-main", r: 121 },
+      { label: "NW", deg: 315, cls: "q-card-sub", r: 112 },
+    ];
+    const labels = cardinals.map(({ label, deg, cls, r }) => {
+      const rad = (deg - 90) * DEG;
+      const x = (CX + r * Math.cos(rad)).toFixed(2);
+      const y = (CY + r * Math.sin(rad)).toFixed(2);
       return `<text x="${x}" y="${y}" class="${cls}" text-anchor="middle" dominant-baseline="central" transform="rotate(${deg} ${x} ${y})">${label}</text>`;
     });
 
     return `
-      <svg class="qibla-svg" viewBox="0 0 320 320" role="img" aria-label="Qibla compass">
+      <svg class="qibla-svg" viewBox="0 0 360 360" role="img" aria-label="Qibla compass">
         <defs>
-          <radialGradient id="q-face-grad" cx="50%" cy="45%" r="55%">
+          <!-- Metallic brushed brass / gold bezel gradient -->
+          <linearGradient id="q-brass-outer" x1="15%" y1="10%" x2="85%" y2="90%">
+            <stop offset="0%" stop-color="#f3d89b" />
+            <stop offset="32%" stop-color="#c99346" />
+            <stop offset="65%" stop-color="#8b5d22" />
+            <stop offset="100%" stop-color="#e4be73" />
+          </linearGradient>
+
+          <linearGradient id="q-brass-inner" x1="85%" y1="10%" x2="15%" y2="90%">
+            <stop offset="0%" stop-color="#e8c882" />
+            <stop offset="50%" stop-color="#9e6d2c" />
+            <stop offset="100%" stop-color="#f0d598" />
+          </linearGradient>
+
+          <!-- Emerald aligned bezel gradient -->
+          <linearGradient id="q-emerald-bezel" x1="15%" y1="10%" x2="85%" y2="90%">
+            <stop offset="0%" stop-color="#9be0aa" />
+            <stop offset="45%" stop-color="#3f9a5b" />
+            <stop offset="100%" stop-color="#216a39" />
+          </linearGradient>
+
+          <!-- Dial face depth gradient -->
+          <radialGradient id="q-face-grad" cx="50%" cy="42%" r="58%">
             <stop offset="0%" stop-color="var(--surface)" />
-            <stop offset="100%" stop-color="var(--band)" />
+            <stop offset="72%" stop-color="var(--band)" />
+            <stop offset="100%" stop-color="var(--surface-2)" />
           </radialGradient>
+
+          <!-- Luminous Qibla sector beam -->
+          <linearGradient id="q-beam-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="var(--gold)" stop-opacity="0.02" />
+            <stop offset="55%" stop-color="var(--gold)" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="var(--gold)" stop-opacity="0.34" />
+          </linearGradient>
+
+          <linearGradient id="q-beam-aligned" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="var(--green)" stop-opacity="0.03" />
+            <stop offset="55%" stop-color="var(--green)" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="var(--green)" stop-opacity="0.45" />
+          </linearGradient>
+
+          <!-- Two-tone faceted needle gradients -->
+          <linearGradient id="q-needle-light" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fae4a8" />
+            <stop offset="100%" stop-color="#d2963e" />
+          </linearGradient>
+          <linearGradient id="q-needle-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#b47928" />
+            <stop offset="100%" stop-color="#7a4e15" />
+          </linearGradient>
+
+          <!-- Soft drop shadow for Kaaba medallion & needle -->
+          <filter id="q-shadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#000" flood-opacity="0.28" />
+          </filter>
         </defs>
 
-        <!-- Outer fixed bezel -->
-        <circle cx="160" cy="160" r="150" class="q-bezel" />
-        <circle cx="160" cy="160" r="142" fill="url(#q-face-grad)" class="q-face" />
+        <!-- Outer ornate metallic bezel -->
+        <circle cx="180" cy="180" r="168" class="q-bezel-outer" />
+        <circle cx="180" cy="180" r="161" class="q-bezel-ring" />
+        <circle cx="180" cy="180" r="156" fill="url(#q-face-grad)" class="q-face" />
 
-        <!-- Fixed 12-o'clock phone heading pointer -->
-        <polygon id="q-top-marker" points="160,4 152,18 168,18" class="q-top-marker" />
-        <line x1="160" y1="18" x2="160" y2="30" class="q-top-line" />
+        <!-- Fixed 12-o'clock crown & alignment marker -->
+        <g class="q-crown">
+          <polygon id="q-top-marker" points="180,3 171,19 180,15 189,19" class="q-top-marker" />
+          <line x1="180" y1="17" x2="180" y2="30" class="q-top-line" />
+        </g>
 
         <!-- Rotating compass dial (rotates by -heading so N always points North) -->
-        <g id="q-dial" transform="rotate(0 160 160)">
+        <g id="q-dial" transform="rotate(0 180 180)">
+          <!-- Fine outer chapter ring -->
+          <circle cx="180" cy="180" r="138" class="q-chapter-ring" />
           ${ticks.join("")}
+          ${degNums.join("")}
+
+          <!-- Sacred Islamic geometric watermark (Rub el Hizb ۞ + 8-point star) -->
+          <g class="q-geometry">
+            <rect x="${CX - sqHalf}" y="${CY - sqHalf}" width="${sqSize}" height="${sqSize}" class="q-rub-sq" />
+            <rect x="${CX - sqHalf}" y="${CY - sqHalf}" width="${sqSize}" height="${sqSize}" transform="rotate(45 180 180)" class="q-rub-sq" />
+            <polygon points="${starPoints(102, 42, 8, 22.5)}" class="q-star-back" />
+            <polygon points="${starPoints(106, 36, 4, 0)}" class="q-star-main" />
+            <polygon points="${starPoints(88, 30, 4, 45)}" class="q-star-inter" />
+          </g>
+
+          <!-- Concentric filigree rings & beads -->
+          <circle cx="180" cy="180" r="102" class="q-inner-ring" />
+          <circle cx="180" cy="180" r="93" class="q-inner-ring-soft" />
+          ${beads.join("")}
+          <circle cx="180" cy="180" r="56" class="q-inner-ring-soft" />
+
+          <!-- Subtle North diamond indicator -->
+          <polygon points="180,36 176.5,43 180,46.5 183.5,43" class="q-north-gem" />
+
           ${labels.join("")}
 
-          <!-- Subtle inner decorative rings -->
-          <circle cx="160" cy="160" r="82" class="q-inner-ring" />
-          <circle cx="160" cy="160" r="46" class="q-inner-ring-soft" />
-
           <!-- Qibla pointer group (rotated to qiblaBearing on the dial) -->
-          <g id="q-qibla-group" transform="rotate(0 160 160)" opacity="0.25">
-            <!-- Golden Qibla wedge/needle -->
-            <polygon points="160,36 153,160 160,148 167,160" class="q-needle" />
-            <line x1="160" y1="160" x2="160" y2="210" class="q-needle-tail" />
-            <!-- Kaaba emblem at tip of Qibla needle -->
-            <g transform="translate(160, 44)">
-              <circle cx="0" cy="0" r="15" class="q-kaaba-halo" />
-              <rect x="-8" y="-8" width="16" height="16" rx="2" class="q-kaaba-box" />
-              <rect x="-8" y="-4" width="16" height="3" class="q-kaaba-band" />
+          <g id="q-qibla-group" transform="rotate(0 180 180)" opacity="0.25">
+            <!-- Luminous Qibla light cone -->
+            <path d="M 180 180 L 146 34 A 150 150 0 0 1 214 34 Z" class="q-qibla-beam" />
+
+            <!-- Faceted two-tone watch-hand needle + counterweight tail -->
+            <g filter="url(#q-shadow)">
+              <!-- Left sunlit facet -->
+              <polygon points="180,58 173,180 180,168" class="q-needle-l" />
+              <!-- Right shaded facet -->
+              <polygon points="180,58 187,180 180,168" class="q-needle-r" />
+              <!-- Slender tail + crescent ring counterweight -->
+              <line x1="180" y1="180" x2="180" y2="234" class="q-needle-tail" />
+              <circle cx="180" cy="240" r="5.5" class="q-needle-tail-ring" />
+            </g>
+
+            <!-- Detailed Kaaba medallion at Qibla bearing -->
+            <g transform="translate(180, 50)" filter="url(#q-shadow)">
+              <circle cx="0" cy="0" r="19" class="q-kaaba-glow" />
+              <circle cx="0" cy="0" r="15.5" class="q-kaaba-halo" />
+              <!-- Kaaba black stone body with subtle 3D roof & golden Kiswah band -->
+              <rect x="-8.5" y="-8.5" width="17" height="17" rx="2.2" class="q-kaaba-box" />
+              <rect x="-8.5" y="-4.5" width="17" height="3.2" class="q-kaaba-band" />
+              <!-- Golden Kaaba door & fine trim -->
+              <rect x="1.8" y="0.8" width="3.2" height="5.4" rx="0.6" class="q-kaaba-door" />
+              <line x1="-6" y1="-6.6" x2="6" y2="-6.6" class="q-kaaba-highlight" />
             </g>
           </g>
         </g>
 
-        <!-- Fixed center spirit-level ring & tilt bubble -->
-        <circle cx="160" cy="160" r="18" class="q-level-ring" />
-        <circle id="q-level-dot" cx="160" cy="160" r="5" class="q-level-dot" />
-        <circle cx="160" cy="160" r="2.2" class="q-center-pin" />
+        <!-- Fixed crystal center hub & spirit-level bubble -->
+        <circle cx="180" cy="180" r="22" class="q-level-outer" />
+        <circle cx="180" cy="180" r="18" class="q-level-ring" />
+        <line x1="168" y1="180" x2="192" y2="180" class="q-crosshair" />
+        <line x1="180" y1="168" x2="180" y2="192" class="q-crosshair" />
+        <circle id="q-level-dot" cx="180" cy="180" r="5.5" class="q-level-dot" />
+        <circle cx="180" cy="180" r="3" class="q-center-pin" />
       </svg>
     `;
   }
@@ -332,7 +465,7 @@
 
     function updateStaticReadouts() {
       if (state.loc && state.qibla != null) {
-        qiblaGroupEl.setAttribute("transform", `rotate(${state.qibla.toFixed(2)} 160 160)`);
+        qiblaGroupEl.setAttribute("transform", `rotate(${state.qibla.toFixed(2)} 180 180)`);
         qiblaGroupEl.setAttribute("opacity", "1");
 
         const km = Math.round(state.distanceKm);
@@ -540,14 +673,15 @@
         state.smoothHeading += diff * 0.2;
 
         const displayHeading = ((state.smoothHeading % 360) + 360) % 360;
-        dialEl.setAttribute("transform", `rotate(${(-state.smoothHeading).toFixed(2)} 160 160)`);
+        dialEl.setAttribute("transform", `rotate(${(-state.smoothHeading).toFixed(2)} 180 180)`);
         statHeading.textContent = `${Math.round(displayHeading)}° ${cardinal16(displayHeading)}`;
 
         // Update center spirit-level bubble from phone tilt
         const dx = Math.max(-13, Math.min(13, (state.tiltGamma || 0) * 0.35));
         const dy = Math.max(-13, Math.min(13, (state.tiltBeta || 0) * 0.35));
-        levelDotEl.setAttribute("cx", (160 + dx).toFixed(1));
-        levelDotEl.setAttribute("cy", (160 + dy).toFixed(1));
+        levelDotEl.setAttribute("cx", (180 + dx).toFixed(1));
+        levelDotEl.setAttribute("cy", (180 + dy).toFixed(1));
+        levelDotEl.classList.toggle("level", Math.hypot(state.tiltBeta || 0, state.tiltGamma || 0) < 12);
 
         // Warn if phone is held too steeply or iOS accuracy is poor
         const tooTilted = Math.abs(state.tiltBeta || 0) > 55 || Math.abs(state.tiltGamma || 0) > 55;
