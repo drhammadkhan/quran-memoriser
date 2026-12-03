@@ -1675,7 +1675,7 @@
 
       <section>
         <h2>App version</h2>
-        <p>Build: <b>v1.23</b> (shell: <code>qm-shell-v23</code> · data: <code>qm-data-v1</code>).
+        <p>Build: <b>v1.24</b> (shell: <code>qm-shell-v24</code> · data: <code>qm-data-v1</code>).
         Automatic offline updates are active via <code>data/manifest.json</code>.</p>
       </section>
       <section>
@@ -2509,6 +2509,14 @@
   if (last21Btn) {
     last21Btn.addEventListener("click", toggleLast21);
     updateLast21Buttons();
+  }
+  const qiblaBtn = document.getElementById("qibla-btn");
+  if (qiblaBtn) {
+    qiblaBtn.addEventListener("click", () => {
+      if (qiblaBtn.getAttribute("href") === "#/qibla" && window.QuranQibla?.requestPermissionFromGesture) {
+        window.QuranQibla.requestPermissionFromGesture();
+      }
+    });
   }
   window.__qm = { statusStore, verseStore, salatStore, snapshots }; // debug/verification hook
 

@@ -163,6 +163,29 @@
   }
 
   let activeCleanup = null;
+  let compassPermGranted = false;
+  let compassPermPromise = null;
+
+  // Call synchronously inside a user tap (e.g. clicking the topbar "Qibla" button)
+  // so iOS Safari accepts the gesture and starts the compass immediately.
+  function requestPermissionFromGesture() {
+    if (compassPermGranted) return Promise.resolve("granted");
+    if (typeof DeviceOrientationEvent === "undefined") return Promise.resolve("unsupported");
+    if (typeof DeviceOrientationEvent.requestPermission !== "function") {
+      compassPermGranted = true;
+      return Promise.resolve("granted");
+    }
+    try {
+      const p = DeviceOrientationEvent.requestPermission().then((res) => {
+        if (res === "granted") compassPermGranted = true;
+        return res;
+      }).catch(() => "error");
+      compassPermPromise = p;
+      return p;
+    } catch {
+      return Promise.resolve("error");
+    }
+  }
 
   function unmount() {
     if (activeCleanup) {
@@ -393,9 +416,9 @@
       updateStaticReadouts();
     }
 
-    function requestGPS() {
+    function requestGPS(silent = false) {
       if (!("geolocation" in navigator)) {
-        showWarn("Geolocation is not supported in this browser. Use 'Set location' to enter your coordinates.");
+        if (!silent) showWarn("Geolocation is not supported in this browser. Use 'Set location' to enter your coordinates.");
         return;
       }
       gpsBtn.disabled = true;
@@ -410,6 +433,7 @@
         (err) => {
           gpsBtn.disabled = false;
           gpsBtn.textContent = "◎ Refresh GPS";
+          if (silent && state.loc) return;
           const msgs = {
             1: "Location permission was denied. Enable Location access in your browser/Settings, or use 'Set location' below.",
             2: "Could not determine your GPS position. Try moving near a window or use 'Set location'.",
@@ -450,10 +474,10 @@
         if (state.smoothHeading == null) state.smoothHeading = heading;
         if (!state.compassActive) {
           state.compassActive = true;
+          compassPermGranted = true;
           state.compassUnsupported = false;
           if (state.sensorTimer) { clearTimeout(state.sensorTimer); state.sensorTimer = null; }
-          enableBtn.textContent = "✓ Compass Active";
-          enableBtn.classList.add("qibla-active-btn");
+          enableBtn.classList.add("hidden");
         }
       }
     }
@@ -488,6 +512,7 @@
         try {
           const res = await DeviceOrientationEvent.requestPermission();
           if (res === "granted") {
+            compassPermGranted = true;
             state.compassDenied = false;
             showWarn("");
             startCompassListeners();
@@ -503,6 +528,7 @@
         }
       } else {
         // Android Chrome & other browsers
+        compassPermGranted = true;
         startCompassListeners();
       }
     }
@@ -542,7 +568,7 @@
 
     // Wire buttons
     enableBtn.addEventListener("click", enableCompassAndGPS);
-    gpsBtn.addEventListener("click", requestGPS);
+    gpsBtn.addEventListener("click", () => requestGPS(false));
     manualToggle.addEventListener("click", () => {
       manualPanel.classList.toggle("hidden");
     });
@@ -566,11 +592,32 @@
       if (!state.compassUnsupported && !state.compassDenied) showWarn("");
     });
 
-    // On non-iOS devices that don't require explicit permission, start listening right away
-    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission !== "function") {
+    // Always attach orientation listeners on mount:
+    // - On Android / desktop, events flow immediately.
+    // - On iOS, if permission was already granted in this session (or triggered by tapping the topbar "Qibla" button),
+    //   events flow immediately without needing a second tap!
+    if (typeof DeviceOrientationEvent !== "undefined") {
       window.addEventListener("deviceorientationabsolute", onOrientation, true);
       window.addEventListener("deviceorientation", onOrientation, true);
     }
+
+    // If the user just tapped the topbar "Qibla" button on iOS, hide the enable button while permission resolves
+    if (compassPermGranted) {
+      enableBtn.classList.add("hidden");
+    } else if (compassPermPromise) {
+      compassPermPromise.then((res) => {
+        if (res === "granted") {
+          enableBtn.classList.add("hidden");
+        } else if (res === "denied") {
+          state.compassDenied = true;
+          showWarn("Compass permission was denied. Re-open the app or allow Motion & Orientation access in iOS Safari settings.");
+          updateGuidance();
+        }
+      });
+    }
+
+    // Auto-request GPS on mount so returning users never have to tap manually
+    requestGPS(true);
 
     updateStaticReadouts();
     state.rafId = requestAnimationFrame(renderLoop);
@@ -587,5 +634,5 @@
     };
   }
 
-  window.QuranQibla = { mount, unmount, computeQiblaBearing, computeDistanceKm };
+  window.QuranQibla = { mount, unmount, requestPermissionFromGesture, computeQiblaBearing, computeDistanceKm };
 })();
